@@ -1,6 +1,5 @@
 // Single source for page metadata, navigation order and the sitemap.
 export const origin = 'https://fiscal-fox.synctune.it';
-export const docsAsOf = '15 November 2026';
 
 export const home = {
   path: 'index.html',
