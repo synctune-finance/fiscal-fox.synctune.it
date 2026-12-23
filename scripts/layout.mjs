@@ -5,7 +5,7 @@
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { allPages, canonicalUrl, cleanPath, home, origin, sections } from './site.mjs';
+import { allPages, canonicalUrl, cleanPath, home, origin, privacy, sections } from './site.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const check = process.argv.includes('--check');
@@ -146,10 +146,7 @@ function footer(page) {
     </div>
     <div class="wrap footer-bottom">
       <p>Not financial, tax or legal advice.</p>
-      <details class="privacy">
-        <summary>No cookies. No tracking.</summary>
-        <p>This site sets no cookies and runs no analytics. GitHub hosts it and may log your IP address.</p>
-      </details>
+      <a href="${link('privacy.html')}">Privacy and cookies</a>
     </div>
   </footer>`;
 }
@@ -164,7 +161,17 @@ ${content}
 ${END}
   </main>
 ${footer(page)}`
-      : `${header(page)}
+      : page === privacy
+        ? `${header(page)}
+  <main id="main" class="wrap policy" tabindex="-1">
+    <article class="prose">
+${START}
+${content}
+${END}
+    </article>
+  </main>
+${footer(page)}`
+        : `${header(page)}
   <div class="wrap docs-layout">
     <main id="main" class="docs-main" tabindex="-1">
 ${breadcrumb(page)}

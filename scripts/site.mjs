@@ -8,6 +8,12 @@ export const home = {
     'Fiscal Fox is a self-hosted accounting workspace for small businesses in the Netherlands: invoices, receipts, payments, contracts, time, trips, VAT and reports in one audited ledger.',
 };
 
+export const privacy = {
+  path: 'privacy.html',
+  title: 'Privacy and cookies',
+  description: 'What Fiscal Fox stores and who can see it: no cookies, no analytics and no personal data collected.',
+};
+
 export const sections = [
   {
     id: 'manual',
@@ -44,7 +50,7 @@ export const sections = [
 ];
 
 export const docPages = sections.flatMap((section) => section.pages.map((page) => ({ ...page, section })));
-export const allPages = [home, ...docPages];
+export const allPages = [home, privacy, ...docPages];
 
 // Pages are linked without ".html", as GitHub Pages serves /foo from foo.html.
 // A directory index is linked as the directory with a trailing slash.

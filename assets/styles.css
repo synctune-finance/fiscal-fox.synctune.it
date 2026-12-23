@@ -654,15 +654,7 @@ kbd {
 
 .footer-bottom p { margin: 0; }
 
-.privacy { max-width: 60ch; }
-
-.privacy summary {
-  min-height: 44px;
-  padding-block: 10px;
-  cursor: pointer;
-}
-
-.privacy p { margin: 0 0 8px; }
+.policy { padding-block: 48px 72px; }
 
 /* Responsive */
 
