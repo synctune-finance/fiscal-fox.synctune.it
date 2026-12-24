@@ -1,12 +1,17 @@
 // Single source for page metadata, navigation order and the sitemap.
 export const origin = 'https://fiscal-fox.synctune.it';
-export const docsAsOf = '15 November 2026';
 
 export const home = {
   path: 'index.html',
   title: 'Fiscal Fox | Self-hosted accounting for small businesses',
   description:
     'Fiscal Fox is a self-hosted accounting workspace for small businesses in the Netherlands: invoices, receipts, payments, contracts, time, trips, VAT and reports in one audited ledger.',
+};
+
+export const privacy = {
+  path: 'privacy.html',
+  title: 'Privacy and cookies',
+  description: 'What Fiscal Fox stores and who can see it: no cookies, no analytics and no personal data collected.',
 };
 
 export const sections = [
@@ -45,7 +50,7 @@ export const sections = [
 ];
 
 export const docPages = sections.flatMap((section) => section.pages.map((page) => ({ ...page, section })));
-export const allPages = [home, ...docPages];
+export const allPages = [home, privacy, ...docPages];
 
 // Pages are linked without ".html", as GitHub Pages serves /foo from foo.html.
 // A directory index is linked as the directory with a trailing slash.

@@ -59,7 +59,7 @@ Because the source repository is private:
 To refresh the content, compare the pinned revision of the README and user
 documentation with a newer one, apply the user-facing changes to the matching
 pages by hand, update screenshots and their checksums, and update the revision
-in this file, `docs/provenance.json` and `docsAsOf` in `scripts/site.mjs`.
+in this file and `docs/provenance.json`.
 
 Markdown alerts become `<div class="callout callout-note" role="note">`
 (also `tip`, `important`, `warning`, `caution`). Wide tables sit in
