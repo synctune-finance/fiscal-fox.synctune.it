@@ -73,6 +73,16 @@
       "source": "Fiscal Fox documentation screenshot of the fictional demo organization, unmodified"
     },
     {
+      "asset": "assets/screenshots/phone-dashboard.png",
+      "sha256": "18884c6c8ee467643018809cb3fd7d942a8ec6722d975c415895fa011713917d",
+      "source": "Fiscal Fox web app as the Android app loads it, fictional demo organization, 393 x 800 at 2x, 25 December 2026"
+    },
+    {
+      "asset": "assets/screenshots/phone-expenses.png",
+      "sha256": "994b87d82ae48c0fad1337850215c10f7b59a37ec9324efc962cef5b1ba458b7",
+      "source": "Fiscal Fox web app as the Android app loads it, fictional demo organization, 393 x 800 at 2x, 25 December 2026"
+    },
+    {
       "asset": "assets/screenshots/reports.png",
       "sha256": "a5d1d01f6aa1b4f81a76085abbb07b3d6793966f36450e54a1b63803c069d7b7",
       "source": "Fiscal Fox documentation screenshot of the fictional demo organization, unmodified"

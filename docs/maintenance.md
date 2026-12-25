@@ -56,6 +56,11 @@ Because the source repository is private:
   note on **Install and run** accurate: Fiscal Fox is in development and has no
   public release yet.
 
+The Android app came later, on 25 December 2026. These parts are drawn from the
+documentation of that change: `manual/phone.html`,
+`self-hosting/android-app.html`, the phone section of the home page, and the
+phone settings in `manual/settings.html` and `self-hosting/configuration.html`.
+
 To refresh the content, compare the pinned revision of the README and user
 documentation with a newer one, apply the user-facing changes to the matching
 pages by hand, update screenshots and their checksums, and update the revision
@@ -73,6 +78,8 @@ scroll on small screens and remain keyboard accessible. Code blocks use
 copied unmodified from the web app. The screenshots in `assets/screenshots/`
 are copied unmodified from the source documentation. They show only the
 fictional demo organization; never add screenshots with real business data.
+The two `phone-*.png` screenshots show the web app as the Android app loads it,
+393 x 800 at twice the size.
 
 `assets/apple-touch-icon.png` (180 x 180) and `assets/social.png`
 (1200 x 630) are rendered from the logo. Re-render them with any browser
