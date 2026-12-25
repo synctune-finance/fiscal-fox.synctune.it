@@ -68,6 +68,7 @@
           <li><h3><a href="manual/reports#vat">Dutch VAT</a></h3><p>The quarterly btw-aangifte box by box, with ICP, OSS and KOR checks and filing deadlines.</p></li>
           <li><h3><a href="manual/time-and-trips">Time and trips</a></h3><p>Log hours and business trips, approve them, and invoice the billable ones.</p></li>
           <li><h3><a href="manual/reports">Reports</a></h3><p>Financial statements, cash flow, insights, trial balance and exports for your accountant.</p></li>
+          <li><h3><a href="manual/phone">Android app</a></h3><p>Your books on your phone: scan a QR code, get notified about payments and VAT deadlines, and photograph receipts.</p></li>
           <li><h3><a href="manual/activity-log">Audit trail</a></h3><p>Every change is recorded, posted entries are corrected by reversal, and files keep their fingerprints.</p></li>
         </ul>
       </div>
@@ -85,7 +86,28 @@
         </div>
       </div>
     </section>
-    <section class="section" aria-labelledby="where-title">
+    <section id="phone" class="section" aria-labelledby="phone-title">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">Android app</p>
+          <h2 id="phone-title">Your books, on your phone.</h2>
+          <p class="section-lede">The Fiscal Fox app for Android shows your own Fiscal Fox, with every page and every organization you belong to.</p>
+          <ul class="points">
+            <li><strong>Scan to pair.</strong> Settings shows a QR code. Scan it with the app and you are signed in.</li>
+            <li><strong>Private by Tailscale.</strong> The phone talks to your computer over your own Tailscale network, encrypted. There is no Fiscal Fox cloud.</li>
+            <li><strong>Notifications.</strong> Hear about payments, signed documents, receipts to review and VAT deadlines.</li>
+            <li><strong>Receipts from the camera.</strong> Photograph a paper receipt and Fiscal Fox reads it.</li>
+            <li><strong>Updates from your own Fiscal Fox.</strong> It hands each new version of the app to your phones.</li>
+          </ul>
+          <p><a class="text-link" href="manual/phone">Pair a phone <span class="arrow" aria-hidden="true">&#8594;</span></a></p>
+        </div>
+        <div class="phones">
+          <figure class="shot"><img src="assets/screenshots/phone-dashboard.png" alt="Fiscal Fox dashboard on a phone, with the bank balance, revenue, profit and VAT to pay" width="786" height="1600" loading="lazy" decoding="async"></figure>
+          <figure class="shot"><img src="assets/screenshots/phone-expenses.png" alt="Expenses on a phone, with buttons to upload a receipt or add an expense without one" width="786" height="1600" loading="lazy" decoding="async"></figure>
+        </div>
+      </div>
+    </section>
+    <section class="section alt" aria-labelledby="where-title">
       <div class="wrap split">
         <div>
           <p class="eyebrow">Where it works</p>
@@ -105,7 +127,7 @@
         </div>
       </div>
     </section>
-    <section class="section alt" aria-labelledby="own-title">
+    <section class="section" aria-labelledby="own-title">
       <div class="wrap split">
         <div>
           <p class="eyebrow">Your infrastructure</p>
@@ -118,7 +140,7 @@
         </div>
       </div>
     </section>
-    <section class="section" aria-labelledby="limits-title">
+    <section class="section alt" aria-labelledby="limits-title">
       <div class="wrap split">
         <div>
           <p class="eyebrow">Clear boundaries</p>

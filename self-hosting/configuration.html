@@ -59,6 +59,8 @@ Browsers upload receipts and contract PDFs straight to <code>S3_PUBLIC_ENDPOINT<
 with a short-lived signed URL, so that endpoint must be reachable from users&#39;
 browsers and allow cross-origin <code>PUT</code> requests from <code>APP_BASE_URL</code>.</li>
 <li>SMTP: host, port, TLS mode, optional credentials, and <code>SMTP_FROM</code></li>
+<li>Phones: <code>MOBILE_BASE_URL</code>, <code>MOBILE_APP_UPDATE_REPO</code>,
+<code>MOBILE_APP_UPDATE_TOKEN</code>; see <a href="android-app">Android app</a></li>
 <li>Optional providers: Stripe, DocuSign, Google Calendar, Nominatim, OSRM, and AI</li>
 </ul>
 <p>For host-side commands, load the file into the current Bash shell first:</p>
@@ -83,7 +85,7 @@ application roles do not.</p>
 <ul>
 <li>API receives the app <code>DATABASE_URL</code>, authentication/encryption settings,
 storage, Stripe webhook/Connect, the non-secret <code>DOCUSIGN_ENABLED</code> indicator,
-Google Calendar, and map providers.</li>
+Google Calendar, map providers, and the settings for phones.</li>
 <li>Worker receives only <code>WORKER_DATABASE_URL</code>, Valkey, encryption, storage, SMTP,
 and the provider credentials needed for background delivery/extraction,
 including all DocuSign account, user, integration, and private-key values.</li>
@@ -160,6 +162,7 @@ requires the explicit <code>FISCAL_FOX_OPERATION_LOCK_BREAK_STALE=1</code> recov
           <li><a href="../manual/imports-exports">Import and export</a></li>
           <li><a href="../manual/activity-log">Activity log</a></li>
           <li><a href="../manual/settings">Settings</a></li>
+          <li><a href="../manual/phone">Phone</a></li>
           <li><a href="../manual/accounting">Accounting rules</a></li>
       </ul>
       <p class="docs-nav-title" id="nav-self-hosting">Self-hosting</p>
@@ -167,6 +170,7 @@ requires the explicit <code>FISCAL_FOX_OPERATION_LOCK_BREAK_STALE=1</code> recov
           <li><a href="./">Install and run</a></li>
           <li><a href="configuration" aria-current="page">Configuration</a></li>
           <li><a href="integrations">Integrations</a></li>
+          <li><a href="android-app">Android app</a></li>
           <li><a href="production">Production checklist</a></li>
           <li><a href="backup-restore">Backup and restore</a></li>
           <li><a href="api">API</a></li>

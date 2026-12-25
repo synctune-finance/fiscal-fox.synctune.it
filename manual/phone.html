@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phone | Fiscal Fox</title>
+  <meta name="description" content="Pair an Android phone with your Fiscal Fox, get notifications and photograph receipts.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101318" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://fiscal-fox.synctune.it/manual/phone">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fiscal Fox">
+  <meta property="og:title" content="Phone | Fiscal Fox">
+  <meta property="og:description" content="Pair an Android phone with your Fiscal Fox, get notifications and photograph receipts.">
+  <meta property="og:url" content="https://fiscal-fox.synctune.it/manual/phone">
+  <meta property="og:image" content="https://fiscal-fox.synctune.it/assets/social.png">
+  <meta property="og:image:alt" content="The Fiscal Fox logo, a fox with euro signs for eyes, next to the words Fiscal Fox.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../"><img src="../assets/favicon.svg" alt="" width="40" height="40"><span>Fiscal Fox</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../#features">Features</a>
+        <a href="./" aria-current="true">User manual</a>
+        <a href="../self-hosting/">Self-hosting</a>
+        <a href="https://finance.synctune.it">Synctune Finance <span class="arrow" aria-hidden="true">&#8599;</span></a>
+      </nav>
+    </div>
+  </header>
+  <div class="wrap docs-layout">
+    <main id="main" class="docs-main" tabindex="-1">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../">Home</a></li>
+          <li><a href="./">User manual</a></li>
+          <li><span aria-current="page">Phone</span></li>
+        </ol>
+      </nav>
+      <article class="prose">
+<!-- content:start -->
+<h1>Phone</h1>
+<p>The Fiscal Fox app for Android shows your own Fiscal Fox: the same pages and
+the same numbers, for every organization you belong to. The phone reaches the
+computer that runs Fiscal Fox over your
+<a href="https://tailscale.com">Tailscale</a> network. There is no Fiscal Fox cloud.</p>
+<figure class="shot shot-phone"><img src="../assets/screenshots/phone-dashboard.png" alt="Fiscal Fox dashboard on a phone, with the bank balance, revenue, profit and VAT to pay" width="786" height="1600" loading="lazy" decoding="async"></figure>
+<h2 id="pair-a-phone">Pair a phone</h2>
+<p>Your administrator publishes Fiscal Fox to phones once; see
+<a href="../self-hosting/android-app">Android app</a>. You need Android 10 or newer.</p>
+<ol>
+<li>Install the Fiscal Fox app and Tailscale on the phone. Turn Tailscale on.</li>
+<li>On the computer, open <strong>Settings</strong>, find <strong>Phones</strong>, and select
+<strong>Pair a phone</strong>.</li>
+<li>Scan the QR code with the app. Without a camera, type the address and the
+code shown under it.</li>
+</ol>
+<div class="callout callout-caution" role="note">
+<p class="callout-title">Caution</p>
+<p>Anyone who scans the code gets into your account, so do not share it. It works
+once and expires after ten minutes.</p>
+</div>
+<h2 id="receipts">Receipts</h2>
+<p>On <a href="expenses">Expenses</a>, choose a file as usual. The phone offers the
+camera too, so you can photograph a paper receipt on the spot.</p>
+<h2 id="notifications">Notifications</h2>
+<p>The app checks for news about every 15 minutes, and when you open it. Android
+can delay checks to save battery, so a notification can arrive later than the
+event. Keep Tailscale on, and the computer awake.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Kinds of notifications">
+<table>
+<thead><tr><th scope="col">Kind</th><th scope="col">Tells you about</th></tr></thead>
+<tbody>
+<tr><td><strong>Payments</strong></td><td>Payments received through Stripe, and invoices that became overdue.</td></tr>
+<tr><td><strong>Documents</strong></td><td>Quotes accepted or declined, and contracts signed or declined.</td></tr>
+<tr><td><strong>Expenses</strong></td><td>Receipts that were read and wait for your review.</td></tr>
+<tr><td><strong>Deadlines</strong></td><td>The Dutch VAT return, 14 and 3 days before it is due.</td></tr>
+<tr><td><strong>Problems</strong></td><td>Emails that did not arrive, payment disputes, failed exports, and calendar syncs.</td></tr>
+</tbody>
+</table>
+</div>
+<p>You only hear about what your <a href="./#roles">role</a> lets you see, and not about
+what you did yourself. Turn each kind on or off in Android&#39;s settings for the app.
+Amounts and names stay hidden on the lock screen.</p>
+<h2 id="updates">Updates</h2>
+<p>The app gets its updates from your Fiscal Fox and asks before it installs one.
+The pages in the app always match your Fiscal Fox, because they come from it.</p>
+<h2 id="app-lock">App lock</h2>
+<p>In the app&#39;s settings, turn on <strong>App lock</strong> to ask for your fingerprint,
+face, or screen lock when you open Fiscal Fox.</p>
+<h2 id="unpair-a-phone">Unpair a phone</h2>
+<p>Select <strong>Unpair</strong> next to the phone in <strong>Settings</strong>, or
+<strong>Sign out</strong> on the phone. The phone loses access at once. Do this when a phone
+is lost.</p>
+<h2 id="what-needs-a-computer">What needs a computer</h2>
+<p>Passkeys, connecting Stripe, and connecting Google Calendar work in the browser
+on your computer only.</p>
+<!-- content:end -->
+      </article>
+      <nav class="pager" aria-label="Previous and next pages">
+        <a class="pager-prev" href="settings" rel="prev"><span class="pager-label">Previous</span> Settings</a>
+        <a class="pager-next" href="accounting" rel="next"><span class="pager-label">Next</span> Accounting rules</a>
+      </nav>
+    </main>
+    <nav class="docs-nav" aria-label="Documentation">
+      <p class="docs-nav-title" id="nav-manual">User manual</p>
+      <ul aria-labelledby="nav-manual">
+          <li><a href="./">Getting started</a></li>
+          <li><a href="dashboard">Dashboard</a></li>
+          <li><a href="sales">Sales</a></li>
+          <li><a href="expenses">Expenses</a></li>
+          <li><a href="time-and-trips">Time and trips</a></li>
+          <li><a href="contacts">Contacts and catalog</a></li>
+          <li><a href="payments">Payments</a></li>
+          <li><a href="reports">Reports and VAT</a></li>
+          <li><a href="contracts">Contracts</a></li>
+          <li><a href="bookkeeping">Bookkeeping</a></li>
+          <li><a href="imports-exports">Import and export</a></li>
+          <li><a href="activity-log">Activity log</a></li>
+          <li><a href="settings">Settings</a></li>
+          <li><a href="phone" aria-current="page">Phone</a></li>
+          <li><a href="accounting">Accounting rules</a></li>
+      </ul>
+      <p class="docs-nav-title" id="nav-self-hosting">Self-hosting</p>
+      <ul aria-labelledby="nav-self-hosting">
+          <li><a href="../self-hosting/">Install and run</a></li>
+          <li><a href="../self-hosting/configuration">Configuration</a></li>
+          <li><a href="../self-hosting/integrations">Integrations</a></li>
+          <li><a href="../self-hosting/android-app">Android app</a></li>
+          <li><a href="../self-hosting/production">Production checklist</a></li>
+          <li><a href="../self-hosting/backup-restore">Backup and restore</a></li>
+          <li><a href="../self-hosting/api">API</a></li>
+      </ul>
+    </nav>
+  </div>
+  <footer class="site-footer">
+    <div class="wrap footer-top">
+      <div class="footer-about">
+        <a class="brand" href="../"><img src="../assets/favicon.svg" alt="" width="32" height="32"><span>Fiscal Fox</span></a>
+        <p>Self-hosted accounting for small businesses. A <a href="https://finance.synctune.it">Synctune Finance</a> project.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="./">User manual</a>
+        <a href="../self-hosting/">Self-hosting</a>
+        <a href="https://synctune.it">Synctune</a>
+      </nav>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>Not financial, tax or legal advice.</p>
+      <a href="../privacy">Privacy and cookies</a>
+    </div>
+  </footer>
+</body>
+</html>

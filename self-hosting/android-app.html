@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Android app | Fiscal Fox</title>
+  <meta name="description" content="Publish Fiscal Fox to Android phones over Tailscale, serve app updates and see how phone access works.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101318" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://fiscal-fox.synctune.it/self-hosting/android-app">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fiscal Fox">
+  <meta property="og:title" content="Android app | Fiscal Fox">
+  <meta property="og:description" content="Publish Fiscal Fox to Android phones over Tailscale, serve app updates and see how phone access works.">
+  <meta property="og:url" content="https://fiscal-fox.synctune.it/self-hosting/android-app">
+  <meta property="og:image" content="https://fiscal-fox.synctune.it/assets/social.png">
+  <meta property="og:image:alt" content="The Fiscal Fox logo, a fox with euro signs for eyes, next to the words Fiscal Fox.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../"><img src="../assets/favicon.svg" alt="" width="40" height="40"><span>Fiscal Fox</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../#features">Features</a>
+        <a href="../manual/">User manual</a>
+        <a href="./" aria-current="true">Self-hosting</a>
+        <a href="https://finance.synctune.it">Synctune Finance <span class="arrow" aria-hidden="true">&#8599;</span></a>
+      </nav>
+    </div>
+  </header>
+  <div class="wrap docs-layout">
+    <main id="main" class="docs-main" tabindex="-1">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../">Home</a></li>
+          <li><a href="./">Self-hosting</a></li>
+          <li><span aria-current="page">Android app</span></li>
+        </ol>
+      </nav>
+      <article class="prose">
+<!-- content:start -->
+<h1>Android app</h1>
+<p>The Android app shows the web app of one Fiscal Fox and adds pairing by QR code,
+notifications, receipts from the camera, an app lock, and its own updates. For
+using it, see <a href="../manual/phone">Phone</a>.</p>
+<div class="callout callout-important" role="note">
+<p class="callout-title">Availability</p>
+<p>Like Fiscal Fox itself, the app is in development and has no public release. It is
+not in Google Play. There is no iPhone app.</p>
+</div>
+<h2 id="publish-to-your-phones">Publish Fiscal Fox to your phones</h2>
+<p>You need <a href="https://tailscale.com/download">Tailscale</a> on the computer that
+runs Fiscal Fox and on the phone, in the same tailnet, with MagicDNS and HTTPS
+certificates enabled. Start Fiscal Fox with Docker Compose, then run:</p>
+<pre tabindex="0"><code class="language-bash">scripts/tailscale-serve.sh up</code></pre>
+<p>It serves the web app on HTTPS port 8444 of your tailnet, saves the address as
+<code>MOBILE_BASE_URL</code> in <code>.env</code>, and restarts the API. Only devices in your
+tailnet can open that address. The script leaves ports alone that already serve
+something else; choose another one with <code>--https-port</code>.</p>
+<p><code>scripts/tailscale-serve.sh status</code> shows the address, and
+<code>scripts/tailscale-serve.sh down</code> stops publishing it. Paired phones stay
+paired.</p>
+<h2 id="app-updates">App updates</h2>
+<p>Your Fiscal Fox downloads each new version of the app, checks it against the
+SHA-256 published with it, and hands it to paired phones. Phones get updates from
+nowhere else. Before Android installs one, the app checks the SHA-256 again, and
+that the new version is newer and has the same signature.</p>
+<p>Two variables in <code>.env</code> control this:</p>
+<ul>
+<li><code>MOBILE_APP_UPDATE_TOKEN</code>: a GitHub token that can read the app&#39;s
+releases. It stays on the server.</li>
+<li><code>MOBILE_APP_UPDATE_REPO</code>: where the releases are. An empty value turns
+updates off.</li>
+</ul>
+<h2 id="how-access-works">How access works</h2>
+<ul>
+<li>A pairing code belongs to the user who made it, works once, and expires after ten
+minutes. The database holds only its hash.</li>
+<li>The phone exchanges the code for a random token, which the Android Keystore keeps
+encrypted. The database holds only its hash.</li>
+<li>With the token the phone starts a normal session, with the user&#39;s roles and
+row-level security.</li>
+<li>Unpairing deletes the phone and its session, so access ends at once.</li>
+<li>Restoring a <a href="backup-restore">backup</a> unpairs every phone.</li>
+</ul>
+<p>Notifications use no push service. Phones ask your Fiscal Fox for news about every
+15 minutes.</p>
+<!-- content:end -->
+      </article>
+      <nav class="pager" aria-label="Previous and next pages">
+        <a class="pager-prev" href="integrations" rel="prev"><span class="pager-label">Previous</span> Integrations</a>
+        <a class="pager-next" href="production" rel="next"><span class="pager-label">Next</span> Production checklist</a>
+      </nav>
+    </main>
+    <nav class="docs-nav" aria-label="Documentation">
+      <p class="docs-nav-title" id="nav-manual">User manual</p>
+      <ul aria-labelledby="nav-manual">
+          <li><a href="../manual/">Getting started</a></li>
+          <li><a href="../manual/dashboard">Dashboard</a></li>
+          <li><a href="../manual/sales">Sales</a></li>
+          <li><a href="../manual/expenses">Expenses</a></li>
+          <li><a href="../manual/time-and-trips">Time and trips</a></li>
+          <li><a href="../manual/contacts">Contacts and catalog</a></li>
+          <li><a href="../manual/payments">Payments</a></li>
+          <li><a href="../manual/reports">Reports and VAT</a></li>
+          <li><a href="../manual/contracts">Contracts</a></li>
+          <li><a href="../manual/bookkeeping">Bookkeeping</a></li>
+          <li><a href="../manual/imports-exports">Import and export</a></li>
+          <li><a href="../manual/activity-log">Activity log</a></li>
+          <li><a href="../manual/settings">Settings</a></li>
+          <li><a href="../manual/phone">Phone</a></li>
+          <li><a href="../manual/accounting">Accounting rules</a></li>
+      </ul>
+      <p class="docs-nav-title" id="nav-self-hosting">Self-hosting</p>
+      <ul aria-labelledby="nav-self-hosting">
+          <li><a href="./">Install and run</a></li>
+          <li><a href="configuration">Configuration</a></li>
+          <li><a href="integrations">Integrations</a></li>
+          <li><a href="android-app" aria-current="page">Android app</a></li>
+          <li><a href="production">Production checklist</a></li>
+          <li><a href="backup-restore">Backup and restore</a></li>
+          <li><a href="api">API</a></li>
+      </ul>
+    </nav>
+  </div>
+  <footer class="site-footer">
+    <div class="wrap footer-top">
+      <div class="footer-about">
+        <a class="brand" href="../"><img src="../assets/favicon.svg" alt="" width="32" height="32"><span>Fiscal Fox</span></a>
+        <p>Self-hosted accounting for small businesses. A <a href="https://finance.synctune.it">Synctune Finance</a> project.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../manual/">User manual</a>
+        <a href="./">Self-hosting</a>
+        <a href="https://synctune.it">Synctune</a>
+      </nav>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>Not financial, tax or legal advice.</p>
+      <a href="../privacy">Privacy and cookies</a>
+    </div>
+  </footer>
+</body>
+</html>
